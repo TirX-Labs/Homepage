@@ -118,14 +118,10 @@
             transform: translateY(-8px);
             box-shadow: 0 15px 50px -10px rgba(0, 240, 255, 0.5);
         }
-        .brand-x {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            vertical-align: middle;
-            margin: 0 -0.1em;
-            filter: drop-shadow(0 0 8px rgba(255, 0, 85, 0.6)) drop-shadow(0 0 8px rgba(0, 240, 255, 0.6));
+        .glass-input:-webkit-autofill {
+            -webkit-box-shadow: 0 0 0px 1000px rgba(255, 255, 255, 0.03) inset;
+            -webkit-text-fill-color: white;
+            transition: background-color 5000s ease-in-out 0s;
         }
     </style>
 <style>
@@ -222,7 +218,7 @@
 <a class="font-headline tracking-tight uppercase text-sm text-white/60 hover:text-white transition-colors" href="#cta">Security Hub</a>
 </div>
 <div class="flex gap-4">
-<button class="bg-primary/10 border border-primary/20 text-primary px-6 py-2 rounded-full font-headline tracking-widest uppercase text-xs hover:bg-primary hover:text-[#003f43] transition-all duration-300 scale-95 active:scale-90">
+<button class="bg-gradient-to-r from-primary to-accent-red text-black font-headline font-bold py-2 px-6 rounded-full uppercase tracking-widest text-xs hover:shadow-[0_0_40px_rgba(0,240,255,0.5)] hover:scale-105 transition-all duration-300">
                     BOOK A CALL
                 </button>
 </div>
@@ -433,14 +429,21 @@
 <h3 class="font-headline text-3xl font-bold tracking-tight text-white mb-2 uppercase">Initialize Session</h3>
 <p class="text-on-surface-variant">Enter your coordinates to begin the deployment process.</p>
 </div>
-<form class="space-y-6">
+<form id="booking-form" action="https://formspree.io/f/mbdpzley" method="POST" class="space-y-6">
+<input type="hidden" name="_subject" value="TirX Labs Booking Request" />
+<input type="hidden" name="_next" value="https://tirxlabs.in/" />
+<input type="hidden" name="_captcha" value="false" />
 <div class="space-y-2">
-<label class="text-xs font-label uppercase tracking-widest text-primary/80 block">Email or Mobile Number</label>
-<input class="w-full glass-input px-6 py-4 rounded-xl font-body" placeholder="identity@network.com" type="text"/>
+<label class="text-xs font-label uppercase tracking-widest text-primary/80 block">Name</label>
+<input class="w-full glass-input px-6 py-4 rounded-xl font-body" name="name" placeholder="Your Name" type="text" required />
+</div>
+<div class="space-y-2">
+<label class="text-xs font-label uppercase tracking-widest text-primary/80 block">Email</label>
+<input class="w-full glass-input px-6 py-4 rounded-xl font-body" name="email" placeholder="identity@network.com" type="email" required />
 </div>
 <div class="space-y-2">
 <label class="text-xs font-label uppercase tracking-widest text-primary/80 block">Description / Message</label>
-<textarea class="w-full glass-input px-6 py-4 rounded-xl font-body resize-none" placeholder="Detail your architectural requirements..." rows="4"></textarea>
+<textarea class="w-full glass-input px-6 py-4 rounded-xl font-body resize-none" name="message" placeholder="Detail your architectural requirements..." rows="4" required></textarea>
 </div>
 <button class="w-full bg-primary text-black font-headline font-bold py-5 rounded-xl uppercase tracking-[0.2em] text-sm hover:shadow-[0_0_30px_rgba(0,240,255,0.6)] transition-all duration-300" type="submit">
                     Submit Request
@@ -474,4 +477,5 @@
             }
         });
     </script>
+
 </body></html>
