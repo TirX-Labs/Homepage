@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+
+<html class="dark scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TirX Labs | Secure. Build. Scale.</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-surface": "#f9f5f8",
+                        "inverse-primary": "#006a71",
+                        "surface-container-lowest": "#000000",
+                        "error-container": "#9f0519",
+                        "surface-container": "#19191c",
+                        "primary": "#00F0FF",
+                        "accent-red": "#FF0055",
+                        "outline-variant": "#48474a",
+                        "surface-container-high": "#1f1f22",
+                        "surface-bright": "#2c2c2f",
+                        "secondary-dim": "#bb00fc",
+                        "on-tertiary": "#006413",
+                        "inverse-surface": "#fcf8fb",
+                        "secondary-fixed": "#f1c1ff",
+                        "on-secondary": "#390050",
+                        "on-primary-container": "#005359",
+                        "error-dim": "#FF0055",
+                        "on-error-container": "#ffa8a3",
+                        "surface": "#0e0e10",
+                        "on-error": "#490006",
+                        "surface-tint": "#00F0FF",
+                        "on-primary-fixed": "#003f43",
+                        "on-secondary-fixed-variant": "#8400b3",
+                        "inverse-on-surface": "#565457",
+                        "secondary-fixed-dim": "#eaaeff",
+                        "on-surface-variant": "#adaaad",
+                        "on-primary-fixed-variant": "#005e64",
+                        "background": "#0e0e10",
+                        "outline": "#767577",
+                        "surface-variant": "#262528",
+                        "primary-container": "#00E0FF",
+                        "surface-container-highest": "#262528",
+                        "on-tertiary-fixed": "#00440a",
+                        "tertiary-dim": "#00ec3b",
+                        "tertiary-container": "#00fc40",
+                        "on-secondary-container": "#fff5fc",
+                        "tertiary": "#9cff93",
+                        "tertiary-fixed": "#00fc40",
+                        "on-background": "#f9f5f8",
+                        "on-secondary-fixed": "#580079",
+                        "primary-fixed": "#00E0FF",
+                        "secondary-container": "#9900cf",
+                        "on-tertiary-fixed-variant": "#006513",
+                        "secondary": "#d674ff",
+                        "primary-dim": "#00E0FF",
+                        "primary-fixed-dim": "#00E0FF",
+                        "error": "#FF0055",
+                        "surface-dim": "#0e0e10"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            cursor: crosshair;
+            background-color: #0e0e10;
+            overflow-x: hidden;
+        }
+        .custom-grid {
+            background-image: linear-gradient(to right, rgba(72, 71, 74, 0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(72, 71, 74, 0.05) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .glass-card {
+            background: rgba(38, 37, 40, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .hero-text-shadow {
+            text-shadow: 0 0 30px rgba(0, 240, 255, 0.4);
+        }
+        .scan-line {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00F0FF, transparent);
+            position: absolute;
+            top: 0;
+            left: 0;
+            animation: scan 4s linear infinite;
+        }
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            5% { opacity: 1; }
+            95% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+        .magnetic-btn:hover {
+            box-shadow: 0 0 40px rgba(0, 240, 255, 0.5);
+            transform: scale(1.02);
+        }
+        .lift-glow-red:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 50px -10px rgba(255, 0, 85, 0.5);
+        }
+        .lift-glow-blue:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 50px -10px rgba(0, 240, 255, 0.5);
+        }
+        .brand-x {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            vertical-align: middle;
+            margin: 0 -0.1em;
+            filter: drop-shadow(0 0 8px rgba(255, 0, 85, 0.6)) drop-shadow(0 0 8px rgba(0, 240, 255, 0.6));
+        }
+    </style>
+<style>
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(12px);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+        .modal-backdrop.active {
+            display: flex;
+            animation: modal-fade-in 0.3s ease-out forwards;
+        }
+        .modal-content {
+            transform: scale(0.95);
+            opacity: 0;
+        }
+        .modal-backdrop.active .modal-content {
+            animation: modal-scale-up 0.3s ease-out 0.1s forwards;
+        }
+        @keyframes modal-fade-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes modal-scale-up {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .glass-input {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 240, 255, 0.1);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .glass-input:focus {
+            border-color: #00F0FF;
+            background: rgba(255, 255, 255, 0.07);
+            outline: none;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="font-body text-on-surface selection:bg-primary/30">
+<!-- Subtle Grid Background -->
+<div class="fixed inset-0 custom-grid pointer-events-none z-0"></div>
+<div class="fixed inset-0 bg-gradient-to-tr from-surface via-transparent to-secondary/5 pointer-events-none z-[1]"></div>
+<!-- Visual Depth Patterns -->
+<div class="fixed inset-0 pointer-events-none z-[1] opacity-0 transition-opacity duration-500" id="cursor-glow" style="background: radial-gradient(600px circle at var(--x) var(--y), rgba(0, 240, 255, 0.08), transparent 40%); will-change: background;"></div>
+<script>
+        const glow = document.getElementById('cursor-glow');
+        let curX = 0, curY = 0, tgX = 0, tgY = 0;
+
+        window.addEventListener('mousemove', (e) => {
+            tgX = e.clientX;
+            tgY = e.clientY;
+            glow.classList.remove('opacity-0');
+        });
+
+        function move() {
+            curX += (tgX - curX) * 0.1;
+            curY += (tgY - curY) * 0.1;
+            glow.style.setProperty('--x', curX + 'px');
+            glow.style.setProperty('--y', curY + 'px');
+            requestAnimationFrame(move);
+        }
+        move();
+    </script>
+<!-- Top Navigation -->
+<header class="fixed top-0 w-full z-[100] bg-[#0e0e10]/40 backdrop-blur-xl">
+<nav class="flex justify-between items-center max-w-7xl mx-auto px-8 h-20">
+<div class="text-2xl font-bold tracking-tighter font-headline flex items-center gap-1">
+<span class="text-primary drop-shadow-[0_0_8px_rgba(0,240,255,0.4)]">Tir</span>
+<span class="brand-x">
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 4L20 20M20 4L4 20" stroke="url(#x-gradient)" stroke-linecap="square" stroke-width="4"></path>
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="x-gradient" x1="4" x2="20" y1="4" y2="20">
+<stop stop-color="#00F0FF"></stop>
+<stop offset="1" stop-color="#FF0055"></stop>
+</lineargradient>
+</defs>
+</svg>
+</span>
+<span class="text-accent-red drop-shadow-[0_0_8px_rgba(255,0,85,0.4)]">Labs</span>
+</div>
+<div class="hidden md:flex gap-10 items-center">
+<a class="font-headline tracking-tight uppercase text-sm text-white/60 hover:text-white transition-colors" href="#services">Services</a>
+<a class="font-headline tracking-tight uppercase text-sm text-white/60 hover:text-white transition-colors" href="#methodology">Methodology</a>
+<a class="font-headline tracking-tight uppercase text-sm text-white/60 hover:text-white transition-colors" href="#cta">Security Hub</a>
+</div>
+<div class="flex gap-4">
+<button class="bg-primary/10 border border-primary/20 text-primary px-6 py-2 rounded-full font-headline tracking-widest uppercase text-xs hover:bg-primary hover:text-[#003f43] transition-all duration-300 scale-95 active:scale-90">
+                    BOOK A CALL
+                </button>
+</div>
+</nav>
+<div class="bg-gradient-to-b from-primary/10 to-transparent h-[1px] w-full"></div>
+</header>
+<main class="relative z-10">
+<!-- Hero Section -->
+<section class="min-h-screen flex flex-col items-center justify-center pt-24 px-8 overflow-hidden">
+<div class="relative w-full max-w-6xl mx-auto text-center">
+<h1 class="font-headline text-6xl md:text-9xl font-bold tracking-tighter mb-12 hero-text-shadow leading-tight">
+                    BUILD.<br/>SECURE.<br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent-red">SCALE.</span>
+</h1>
+<div class="flex flex-col md:flex-row items-center justify-center gap-12 mt-12 max-w-4xl mx-auto">
+<p class="text-on-surface-variant text-xl max-w-md text-left md:text-right border-r-0 md:border-r border-outline-variant/30 pr-0 md:pr-12 leading-relaxed">Forging impenetrable digital fortresses through elite architectural engineering and uncompromising defensive intelligence.</p>
+<div class="flex flex-col items-start gap-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="text-xs font-label uppercase tracking-widest text-on-surface">End-to-End Encryption</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-accent-red" style="font-variation-settings: 'FILL' 1;">terminal</span>
+<span class="text-xs font-label uppercase tracking-widest text-on-surface">Bespoke Core Logic</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Hero Decoration -->
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-40">
+<span class="material-symbols-outlined text-primary text-3xl">expand_more</span>
+</div>
+</section>
+<!-- Our Services Section -->
+<section class="py-32 px-8 max-w-screen-2xl mx-auto" id="services">
+<div class="text-center mb-20">
+<h2 class="font-headline text-5xl font-bold tracking-tight uppercase">Our Services</h2>
+<div class="h-1 w-24 bg-gradient-to-r from-primary to-accent-red mx-auto mt-6"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+<!-- Card 1: Software Development -->
+<div class="glass-card border border-primary/25 p-12 rounded-2xl transition-all duration-500 lift-glow-blue flex flex-col justify-between group">
+<div>
+<div class="flex items-center gap-4 mb-8">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">terminal</span>
+</div>
+<h3 class="font-headline text-3xl font-bold tracking-tight">Software Development</h3>
+</div>
+<p class="text-on-surface-variant text-lg mb-8 leading-relaxed">Build scalable, high-performance applications tailored to your specific organizational and security needs.</p>
+<ul class="space-y-4 mb-12">
+<li class="flex items-center gap-3 text-sm font-label uppercase tracking-widest text-on-surface/80">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                Custom Web Development
+                            </li>
+<li class="flex items-center gap-3 text-sm font-label uppercase tracking-widest text-on-surface/80">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                Backend Systems
+                            </li>
+<li class="flex items-center gap-3 text-sm font-label uppercase tracking-widest text-on-surface/80">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                API Development
+                            </li>
+<li class="flex items-center gap-3 text-sm font-label uppercase tracking-widest text-on-surface/80">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                Secure Architecture Design
+                            </li>
+</ul>
+</div>
+<button class="w-full border text-primary hover:bg-primary hover:text-black font-headline py-4 rounded-xl uppercase tracking-[0.2em] text-xs font-bold transition-all duration-300 border-primary/50">
+                        Start a Project
+                    </button>
+</div>
+<!-- Card 2: Penetration Testing -->
+<div class="glass-card border border-accent-red/25 p-12 rounded-2xl transition-all duration-500 lift-glow-red flex flex-col justify-between group">
+<div>
+<div class="flex items-center gap-4 mb-8">
+<div class="w-12 h-12 rounded-full bg-accent-red/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-accent-red">policy</span>
+</div>
+<h3 class="font-headline text-3xl font-bold tracking-tight">Penetration Testing</h3>
+</div>
+<p class="text-on-surface-variant text-lg mb-8 leading-relaxed">Identify and exploit real-world vulnerabilities in your applications before they are leveraged by adversaries.</p>
+<ul class="space-y-4 mb-12">
+<li class="flex items-center gap-3 text-sm font-label uppercase tracking-widest text-on-surface/80">
+<span class="w-1.5 h-1.5 rounded-full bg-accent-red"></span>
+                                Web Application Pentesting
+                            </li>
+<li class="flex items-center gap-3 text-sm font-label uppercase tracking-widest text-on-surface/80">
+<span class="w-1.5 h-1.5 rounded-full bg-accent-red"></span>
+                                Mobile Application Security
+                            </li>
+<li class="flex items-center gap-3 text-sm font-label uppercase tracking-widest text-on-surface/80">
+<span class="w-1.5 h-1.5 rounded-full bg-accent-red"></span>
+                                API Security Testing
+                            </li>
+<li class="flex items-center gap-3 text-sm font-label uppercase tracking-widest text-on-surface/80">
+<span class="w-1.5 h-1.5 rounded-full bg-accent-red"></span>
+                                Vulnerability Assessment
+                            </li>
+</ul>
+</div>
+<button class="w-full border text-accent-red hover:bg-accent-red hover:text-black font-headline py-4 rounded-xl uppercase tracking-[0.2em] text-xs font-bold transition-all duration-300 border-accent-red/50">
+                        Request a Pentest
+                    </button>
+</div>
+</div>
+</section>
+<!-- Methodology Section -->
+<section class="py-32 px-8 max-w-screen-2xl mx-auto" id="methodology">
+<div class="text-center mb-24">
+<span class="font-headline text-xs font-bold text-primary tracking-[0.4em] uppercase mb-4 block">MODUS OPERANDI</span>
+<h2 class="font-headline text-5xl md:text-6xl font-bold tracking-tight uppercase mb-4">The Kinetic Methodology</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto text-lg">Our dual-track framework for simultaneous architectural excellence and defensive hardening.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 max-w-7xl mx-auto items-start">
+<!-- Development Methodology (Left) -->
+<div class="space-y-12">
+<div class="flex items-center gap-4 mb-8 h-8">
+<div class="h-[2px] flex-grow bg-primary/40"></div>
+<h3 class="font-headline text-2xl font-bold text-primary uppercase tracking-widest whitespace-nowrap">DEVELOPMENT</h3>
+<div class="h-[2px] w-12 bg-primary/40"></div>
+</div>
+<div class="space-y-12 relative">
+<div class="absolute left-6 top-4 bottom-4 w-px bg-primary/20"></div>
+<div class="relative pl-16 group">
+<div class="absolute left-0 top-0 w-12 h-12 rounded-full bg-surface-container border border-primary/20 flex items-center justify-center font-headline font-bold text-primary z-10 group-hover:bg-primary group-hover:text-surface transition-all">01</div>
+<h4 class="font-headline text-xl font-bold mb-2 tracking-tight">Discovery &amp; Architecture</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">Defining core systems, technology stacks, and foundational data structures for long-term scalability.</p>
+</div>
+<div class="relative pl-16 group">
+<div class="absolute left-0 top-0 w-12 h-12 rounded-full bg-surface-container border border-primary/20 flex items-center justify-center font-headline font-bold text-primary z-10 group-hover:bg-primary group-hover:text-surface transition-all">02</div>
+<h4 class="font-headline text-xl font-bold mb-2 tracking-tight">UI/UX Design</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">Engineering high-fidelity interfaces focused on performance, accessibility, and intuitive user workflows.</p>
+</div>
+<div class="relative pl-16 group">
+<div class="absolute left-0 top-0 w-12 h-12 rounded-full bg-surface-container border border-primary/20 flex items-center justify-center font-headline font-bold text-primary z-10 group-hover:bg-primary group-hover:text-surface transition-all">03</div>
+<h4 class="font-headline text-xl font-bold mb-2 tracking-tight">Agile Development</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">Rapid, iterative sprints utilizing clean-code principles and modern framework standards.</p>
+</div>
+<div class="relative pl-16 group">
+<div class="absolute left-0 top-0 w-12 h-12 rounded-full bg-surface-container border border-primary/20 flex items-center justify-center font-headline font-bold text-primary z-10 group-hover:bg-primary group-hover:text-surface transition-all">04</div>
+<h4 class="font-headline text-xl font-bold mb-2 tracking-tight">Quality Assurance</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">Rigorous automated and manual testing cycles to ensure functional parity and logical consistency.</p>
+</div>
+</div>
+</div>
+<!-- Security Methodology (Right) -->
+<div class="space-y-12">
+<div class="flex items-center gap-4 mb-8 h-8">
+<div class="h-[2px] w-12 bg-accent-red/40"></div>
+<h3 class="font-headline text-2xl font-bold text-accent-red uppercase tracking-widest whitespace-nowrap">PENETRATION TESTING</h3>
+<div class="h-[2px] flex-grow bg-accent-red/40"></div>
+</div>
+<div class="space-y-12 relative">
+<div class="absolute left-6 top-4 bottom-4 w-px bg-accent-red/20"></div>
+<div class="relative pl-16 group">
+<div class="absolute left-0 top-0 w-12 h-12 rounded-full bg-surface-container border border-accent-red/20 flex items-center justify-center font-headline font-bold text-accent-red z-10 group-hover:bg-accent-red group-hover:text-surface transition-all">01</div>
+<h4 class="font-headline text-xl font-bold mb-2 tracking-tight">Reconnaissance</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">Deep-dive intelligence gathering on target infrastructure and external surface area exposure.</p>
+</div>
+<div class="relative pl-16 group">
+<div class="absolute left-0 top-0 w-12 h-12 rounded-full bg-surface-container border border-accent-red/20 flex items-center justify-center font-headline font-bold text-accent-red z-10 group-hover:bg-accent-red group-hover:text-surface transition-all">02</div>
+<h4 class="font-headline text-xl font-bold mb-2 tracking-tight">Vulnerability Research</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">Advanced analysis of codebases and systems to identify zero-day and known exploitable flaws.</p>
+</div>
+<div class="relative pl-16 group">
+<div class="absolute left-0 top-0 w-12 h-12 rounded-full bg-surface-container border border-accent-red/20 flex items-center justify-center font-headline font-bold text-accent-red z-10 group-hover:bg-accent-red group-hover:text-surface transition-all">03</div>
+<h4 class="font-headline text-xl font-bold mb-2 tracking-tight">Exploitation</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">Controlled breach simulations to validate the severity and impact of identified security weaknesses.</p>
+</div>
+<div class="relative pl-16 group">
+<div class="absolute left-0 top-0 w-12 h-12 rounded-full bg-surface-container border border-accent-red/20 flex items-center justify-center font-headline font-bold text-accent-red z-10 group-hover:bg-accent-red group-hover:text-surface transition-all">04</div>
+<h4 class="font-headline text-xl font-bold mb-2 tracking-tight">Retest</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">Precision patch engineering and architectural hardening to eliminate identified threat vectors.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Combined Security Hub & CTA Section -->
+<section class="py-40 px-8 relative overflow-hidden" id="cta">
+<div class="max-w-7xl mx-auto">
+<div class="max-w-screen-lg mx-auto glass-card border border-primary/10 rounded-[2rem] p-16 text-center relative overflow-hidden">
+<div class="absolute -top-20 -left-20 w-64 h-64 bg-primary/10 blur-[100px] rounded-full"></div>
+<div class="absolute -bottom-20 -right-20 w-64 h-64 bg-accent-red/10 blur-[100px] rounded-full"></div>
+<h2 class="font-headline text-5xl md:text-7xl font-bold mb-8 tracking-tighter leading-tight relative z-10 uppercase">
+                        BUILT FOR THOSE WHO <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent-red italic">REFUSE</span> TO BE THE NEXT HEADLINE.
+                    </h2>
+<p class="text-on-surface-variant text-xl mb-12 max-w-2xl mx-auto relative z-10">
+                        Secure your digital perimeter and launch your next high-performance platform with elite precision.
+                    </p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-6 relative z-10">
+<button class="magnetic-btn w-full sm:w-auto bg-gradient-to-r from-primary to-accent-red text-black font-headline font-bold py-5 px-12 rounded-full uppercase tracking-widest text-sm transition-all duration-300">
+                            BOOK A CALL
+                        </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Booking Modal -->
+<div class="modal-backdrop" id="booking-modal">
+<div class="modal-content glass-card border border-primary/20 w-full max-w-lg p-10 rounded-[2rem] relative">
+<button class="absolute top-6 right-6 text-on-surface-variant hover:text-primary transition-colors" id="close-modal">
+<span class="material-symbols-outlined text-3xl">close</span>
+</button>
+<div class="mb-8 text-left">
+<h3 class="font-headline text-3xl font-bold tracking-tight text-white mb-2 uppercase">Initialize Session</h3>
+<p class="text-on-surface-variant">Enter your coordinates to begin the deployment process.</p>
+</div>
+<form class="space-y-6">
+<div class="space-y-2">
+<label class="text-xs font-label uppercase tracking-widest text-primary/80 block">Email or Mobile Number</label>
+<input class="w-full glass-input px-6 py-4 rounded-xl font-body" placeholder="identity@network.com" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-label uppercase tracking-widest text-primary/80 block">Description / Message</label>
+<textarea class="w-full glass-input px-6 py-4 rounded-xl font-body resize-none" placeholder="Detail your architectural requirements..." rows="4"></textarea>
+</div>
+<button class="w-full bg-primary text-black font-headline font-bold py-5 rounded-xl uppercase tracking-[0.2em] text-sm hover:shadow-[0_0_30px_rgba(0,240,255,0.6)] transition-all duration-300" type="submit">
+                    Submit Request
+                </button>
+</form>
+</div>
+</div>
+<script>
+        const modal = document.getElementById('booking-modal');
+        const closeModal = document.getElementById('close-modal');
+        const bookButtons = document.querySelectorAll('button');
+
+        bookButtons.forEach(btn => {
+            if (btn.innerText.includes('BOOK A CALL')) {
+                btn.addEventListener('click', () => {
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            }
+        });
+
+        closeModal.addEventListener('click', () => {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+    </script>
+</body></html>
